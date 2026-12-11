@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --spacing-touch: 48px;
+  --spacing-touch-lg: 56px;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+}
