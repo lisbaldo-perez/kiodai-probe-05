@@ -15,6 +15,10 @@ create index if not exists idx_probe_entries_user_created
 
 alter table public.probe_entries enable row level security;
 
+revoke all on table public.probe_entries from anon, authenticated;
+grant select, insert, update, delete on table public.probe_entries to authenticated;
+grant all on table public.probe_entries to service_role;
+
 drop policy if exists "probe_entries_select_own" on public.probe_entries;
 create policy "probe_entries_select_own"
   on public.probe_entries
